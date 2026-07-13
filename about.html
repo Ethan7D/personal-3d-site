@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About | Dilyar·k</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+  <style>
+    /* ---- About page 美化样式 ---- */
+    .about-hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.2rem;
+      padding: 2rem 1rem 3rem;
+    }
+    .about-avatar-ring {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      background: conic-gradient(from 0deg, var(--neon-cyan), var(--neon-magenta), var(--neon-purple), var(--neon-cyan));
+      animation: ring-spin 8s linear infinite;
+      box-shadow: 0 0 40px rgba(0,240,255,0.35), 0 0 80px rgba(255,45,149,0.2);
+    }
+    .about-avatar-ring::before {
+      content: '';
+      position: absolute;
+      inset: 4px;
+      border-radius: 50%;
+      background: var(--bg-darker, #0a0a14);
+    }
+    .about-avatar-text {
+      position: relative;
+      z-index: 1;
+      font-family: var(--font-display);
+      font-size: 2.8rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--neon-cyan), var(--neon-magenta));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 2px;
+    }
+    @keyframes ring-spin { to { transform: rotate(360deg); } }
+
+    .about-name {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: var(--text-primary);
+      text-align: center;
+    }
+    .about-tagline {
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      color: var(--neon-cyan);
+      letter-spacing: 1px;
+      text-align: center;
+      opacity: 0.85;
+    }
+
+    .about-divider {
+      width: 60px;
+      height: 2px;
+      margin: 0.5rem auto 2.5rem;
+      background: linear-gradient(90deg, transparent, var(--neon-cyan), transparent);
+      border-radius: 2px;
+    }
+
+    .profile-card {
+      max-width: 520px;
+      margin: 0 auto;
+      background: rgba(10, 10, 20, 0.6);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(0, 240, 255, 0.15);
+      border-radius: 16px;
+      padding: 2rem 2.2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .profile-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-magenta), var(--neon-purple));
+    }
+    .profile-card-title {
+      font-family: var(--font-display);
+      color: var(--neon-magenta);
+      font-size: 1rem;
+      letter-spacing: 2px;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .profile-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+    .profile-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.9rem 1rem;
+      border-radius: 10px;
+      transition: all 0.3s ease;
+      border: 1px solid transparent;
+    }
+    .profile-row:hover {
+      background: rgba(0, 240, 255, 0.06);
+      border-color: rgba(0, 240, 255, 0.2);
+      transform: translateX(4px);
+    }
+    .profile-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      background: rgba(0, 240, 255, 0.08);
+      border: 1px solid rgba(0, 240, 255, 0.15);
+    }
+    .profile-row:nth-child(2) .profile-icon { background: rgba(255,45,149,0.08); border-color: rgba(255,45,149,0.15); }
+    .profile-row:nth-child(3) .profile-icon { background: rgba(157,0,255,0.08); border-color: rgba(157,0,255,0.15); }
+    .profile-row:nth-child(4) .profile-icon { background: rgba(0,255,157,0.08); border-color: rgba(0,255,157,0.15); }
+    .profile-row:nth-child(5) .profile-icon { background: rgba(255,45,149,0.08); border-color: rgba(255,45,149,0.15); }
+
+    .profile-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .profile-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .profile-value {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      word-break: break-all;
+    }
+    .profile-value a { color: var(--neon-cyan); text-decoration: none; }
+    .profile-value a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body data-page="about">
+
+  <nav class="navbar">
+    <a href="index.html" class="nav-logo">Dk.</a>
+    <button class="nav-toggle" aria-label="menu"><span></span><span></span><span></span></button>
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link" data-i18n="nav.home">首页</a></li>
+        <li><a href="about.html" class="nav-link" data-i18n="nav.about">关于</a></li>
+        <li><a href="projects.html" class="nav-link" data-i18n="nav.projects">项目</a></li>
+        <li><a href="blog.html" class="nav-link" data-i18n="nav.blog">博客</a></li>
+        <li><a href="contact.html" class="nav-link" data-i18n="nav.contact">联系</a></li>
+      </ul>
+      <button class="lang-toggle" id="lang-toggle" onclick="I18N.toggle()">EN</button>
+    </div>
+  </nav>
+
+  <div class="page-wrapper">
+    <div class="page-content">
+
+      <!-- Hero: 头像 + 名字 + 标签 -->
+      <section class="reveal about-hero">
+        <div class="about-avatar-ring">
+          <span class="about-avatar-text">Dk</span>
+        </div>
+        <h1 class="about-name">Dilyar·k</h1>
+        <p class="about-tagline" data-i18n="about.title">// 关于我</p>
+        <div class="about-divider"></div>
+      </section>
+
+      <!-- 个人资料卡片 -->
+      <section class="reveal">
+        <div class="profile-card">
+          <h3 class="profile-card-title" data-i18n="about.profile">个人资料</h3>
+          <div class="profile-list" id="about-info"></div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+
+  <script src="js/i18n.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r137/three.min.js"></script>
+  <script src="data/profile.js"></script>
+  <script src="js/three-bg.js"></script>
+  <script src="js/shared.js"></script>
+  <script>
+    function renderAbout() {
+      const infoEl = document.getElementById('about-info');
+      const info = [
+        { icon: '👤', label: I18N.t('info.name'), value: PROFILE.name },
+        { icon: '🎓', label: I18N.t('info.major'), value: 'Software Engineering' },
+        { icon: '📍', label: I18N.t('info.location'), value: I18N.tr(PROFILE.location) },
+        { icon: '✉️', label: I18N.t('info.email'), value: `<a href="mailto:${PROFILE.email}">${PROFILE.email}</a>` },
+        { icon: '💻', label: 'GitHub', value: `<a href="${PROFILE.github}" target="_blank">@Ethan7D</a>` }
+      ];
+      infoEl.innerHTML = info.map(i =>
+        `<div class="profile-row">
+          <div class="profile-icon">${i.icon}</div>
+          <div class="profile-info">
+            <span class="profile-label">${i.label}</span>
+            <span class="profile-value">${i.value}</span>
+          </div>
+        </div>`
+      ).join('');
+
+      refreshReveal();
+    }
+
+    function refreshReveal() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+      }, { threshold: 0.15 });
+      document.querySelectorAll('.reveal:not(.visible)').forEach(el => observer.observe(el));
+    }
+
+    renderAbout();
+    window.addEventListener('langchange', () => renderAbout());
+  </script>
+</body>
+</html>

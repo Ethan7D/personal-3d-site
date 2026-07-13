@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog | Dilyar·k</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body data-page="blog">
+
+  <nav class="navbar">
+    <a href="index.html" class="nav-logo">Dk.</a>
+    <button class="nav-toggle" aria-label="menu"><span></span><span></span><span></span></button>
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link" data-i18n="nav.home">首页</a></li>
+        <li><a href="about.html" class="nav-link" data-i18n="nav.about">关于</a></li>
+        <li><a href="projects.html" class="nav-link" data-i18n="nav.projects">项目</a></li>
+        <li><a href="blog.html" class="nav-link" data-i18n="nav.blog">博客</a></li>
+        <li><a href="contact.html" class="nav-link" data-i18n="nav.contact">联系</a></li>
+      </ul>
+      <button class="lang-toggle" id="lang-toggle" onclick="I18N.toggle()">EN</button>
+    </div>
+  </nav>
+
+  <div class="page-wrapper">
+    <div class="page-content">
+      <section class="reveal" style="text-align: center; margin-bottom: 3rem;">
+        <h1 class="section-title" style="font-size: clamp(2rem, 5vw, 3.5rem);" data-i18n="blog.title">博客</h1>
+        <p class="section-subtitle" data-i18n="blog.sub">// 思考、教程与经验教训</p>
+      </section>
+
+      <div class="filter-bar reveal" id="blog-tags"></div>
+      <div class="blog-grid" id="blog-grid"></div>
+    </div>
+  </div>
+
+
+  <script src="js/i18n.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r137/three.min.js"></script>
+  <script src="data/posts.js"></script>
+  <script src="js/three-bg.js"></script>
+  <script src="js/shared.js"></script>
+  <script>
+    let currentTag = 'all';
+    const blogGrid = document.getElementById('blog-grid');
+    const tagsBar = document.getElementById('blog-tags');
+
+    function getUniqueTags() {
+      const tags = [];
+      POSTS.forEach(p => p.tags.forEach(t => {
+        const en = t.en;
+        if (!tags.find(x => x.en === en)) tags.push(t);
+      }));
+      return tags;
+    }
+
+    function renderTags() {
+      const allLabel = I18N.t('projects.all');
+      let html = `<button class="filter-btn ${currentTag === 'all' ? 'active' : ''}" data-tag="all">${allLabel}</button>`;
+      getUniqueTags().forEach(t => {
+        const isActive = currentTag === t.en ? 'active' : '';
+        html += `<button class="filter-btn ${isActive}" data-tag="${t.en}">${I18N.tr(t)}</button>`;
+      });
+      tagsBar.innerHTML = html;
+
+      tagsBar.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentTag = btn.dataset.tag;
+          renderTags();
+          renderPosts();
+        });
+      });
+    }
+
+    function renderPosts() {
+      const filtered = currentTag === 'all' ? POSTS : POSTS.filter(p => p.tags.some(t => t.en === currentTag));
+      if (filtered.length === 0) {
+        blogGrid.innerHTML = `<div style="text-align:center;padding:4rem 1rem;color:var(--text-muted);grid-column:1/-1;">
+          <div style="font-size:3rem;margin-bottom:1rem;">✍️</div>
+          <p>${I18N.t('blog.empty')}</p>
+        </div>`;
+        return;
+      }
+      blogGrid.innerHTML = filtered.map((p, i) => `
+        <article class="blog-card reveal reveal-delay-${(i % 4) + 1}">
+          <div class="blog-card-banner" data-icon="${p.icon}"></div>
+          <div class="blog-card-body">
+            <div class="blog-date">${p.date}</div>
+            <h3 class="blog-title">${I18N.tr(p.title)}</h3>
+            <p class="blog-excerpt">${I18N.tr(p.excerpt)}</p>
+            <div class="blog-meta">
+              <span>⏱ ${I18N.tr(p.readTime)}</span>
+              ${p.tags.map(t => `<span style="color: var(--neon-cyan);">#${I18N.tr(t)}</span>`).join('')}
+            </div>
+          </div>
+        </article>`).join('');
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('.blog-card.reveal:not(.visible)').forEach(el => observer.observe(el));
+    }
+
+    renderTags();
+    renderPosts();
+    window.addEventListener('langchange', () => { renderTags(); renderPosts(); });
+  </script>
+</body>
+</html>

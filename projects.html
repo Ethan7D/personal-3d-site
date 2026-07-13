@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects | Dilyar·k</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body data-page="projects">
+
+  <nav class="navbar">
+    <a href="index.html" class="nav-logo">Dk.</a>
+    <button class="nav-toggle" aria-label="menu"><span></span><span></span><span></span></button>
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link" data-i18n="nav.home">首页</a></li>
+        <li><a href="about.html" class="nav-link" data-i18n="nav.about">关于</a></li>
+        <li><a href="projects.html" class="nav-link" data-i18n="nav.projects">项目</a></li>
+        <li><a href="blog.html" class="nav-link" data-i18n="nav.blog">博客</a></li>
+        <li><a href="contact.html" class="nav-link" data-i18n="nav.contact">联系</a></li>
+      </ul>
+      <button class="lang-toggle" id="lang-toggle" onclick="I18N.toggle()">EN</button>
+    </div>
+  </nav>
+
+  <div class="page-wrapper">
+    <div class="page-content">
+      <section class="reveal" style="text-align: center; margin-bottom: 2rem;">
+        <h1 class="section-title" style="font-size: clamp(2rem, 5vw, 3.5rem);" data-i18n="projects.title">项目</h1>
+        <p class="section-subtitle" data-i18n="projects.sub">// 我构建过、破坏过、从中学习的东西</p>
+      </section>
+
+      <div class="filter-bar reveal">
+        <button class="filter-btn active" data-filter="all" data-i18n="projects.all">全部</button>
+        <button class="filter-btn" data-filter="course" data-i18n="projects.course">课程项目</button>
+        <button class="filter-btn" data-filter="contest" data-i18n="projects.contest">竞赛</button>
+        <button class="filter-btn" data-filter="intern" data-i18n="projects.intern">实习</button>
+        <button class="filter-btn" data-filter="open" data-i18n="projects.open">开源</button>
+      </div>
+
+      <div class="projects-grid" id="projects-grid"></div>
+    </div>
+  </div>
+
+
+  <script src="js/i18n.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r137/three.min.js"></script>
+  <script src="data/projects.js"></script>
+  <script src="js/three-bg.js"></script>
+  <script src="js/shared.js"></script>
+  <script>
+    let currentFilter = 'all';
+    const grid = document.getElementById('projects-grid');
+
+    function renderProjects() {
+      const filtered = currentFilter === 'all' ? PROJECTS : PROJECTS.filter(p => p.category === currentFilter);
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div style="text-align:center;padding:4rem 1rem;color:var(--text-muted);grid-column:1/-1;">
+          <div style="font-size:3rem;margin-bottom:1rem;">🚧</div>
+          <p data-i18n="projects.empty">${I18N.t('projects.empty')}</p>
+        </div>`;
+        return;
+      }
+      grid.innerHTML = filtered.map((p, i) => `
+        <div class="project-card reveal reveal-delay-${(i % 4) + 1}" data-category="${p.category}">
+          <div class="glare"></div>
+          ${p.tags.map(t => `<span class="project-tag tag-${p.category}">${I18N.tr(t)}</span>`).join('')}
+          <h3 class="project-title">${I18N.tr(p.title)}</h3>
+          <p class="project-desc">${I18N.tr(p.desc)}</p>
+          <div class="project-tech">${p.tech.map(t => `<span class="tech-chip">${t}</span>`).join('')}</div>
+          <div class="project-links">
+            <a href="${p.link}" target="_blank">🔗 ${I18N.t('common.demo')}</a>
+            <a href="${p.github}" target="_blank">💻 ${I18N.t('common.code')}</a>
+          </div>
+        </div>`).join('');
+
+      if (typeof initTiltCards === 'function') initTiltCards();
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('.project-card.reveal:not(.visible)').forEach(el => observer.observe(el));
+    }
+
+    renderProjects();
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        renderProjects();
+      });
+    });
+
+    window.addEventListener('langchange', () => renderProjects());
+  </script>
+</body>
+</html>

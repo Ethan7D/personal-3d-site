@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dilyar·k | Software Engineering Student</title>
+  <meta name="description" content="欢迎来到我的世界">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body data-page="home">
+
+  <nav class="navbar">
+    <a href="index.html" class="nav-logo">Dk.</a>
+    <button class="nav-toggle" aria-label="menu"><span></span><span></span><span></span></button>
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link" data-i18n="nav.home">首页</a></li>
+        <li><a href="about.html" class="nav-link" data-i18n="nav.about">关于</a></li>
+        <li><a href="projects.html" class="nav-link" data-i18n="nav.projects">项目</a></li>
+        <li><a href="blog.html" class="nav-link" data-i18n="nav.blog">博客</a></li>
+        <li><a href="contact.html" class="nav-link" data-i18n="nav.contact">联系</a></li>
+      </ul>
+      <button class="lang-toggle" id="lang-toggle" onclick="I18N.toggle()">EN</button>
+    </div>
+  </nav>
+
+  <div class="page-wrapper">
+    <section class="hero">
+      <h1 class="hero-title">Dilyar·k</h1>
+      <p class="hero-tagline" id="hero-tagline"></p>
+      <div class="hero-cta">
+        <a href="projects.html" class="btn btn-primary" data-i18n="common.viewProjects">查看项目</a>
+        <a href="contact.html" class="btn btn-outline" data-i18n="common.getTouch">联系我</a>
+      </div>
+    </section>
+  </div>
+
+
+  <script src="js/i18n.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r137/three.min.js"></script>
+  <script src="data/profile.js"></script>
+  <script src="js/three-bg.js"></script>
+  <script src="js/shared.js"></script>
+  <script>
+    function renderHome() {
+      document.getElementById('hero-tagline').textContent = I18N.tr(PROFILE.heroTagline);
+    }
+
+    renderHome();
+    window.addEventListener('langchange', () => renderHome());
+  </script>
+</body>
+</html>

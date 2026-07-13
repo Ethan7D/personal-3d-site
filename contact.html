@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | Dilyar·k</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body data-page="contact">
+
+  <nav class="navbar">
+    <a href="index.html" class="nav-logo">Dk.</a>
+    <button class="nav-toggle" aria-label="menu"><span></span><span></span><span></span></button>
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link" data-i18n="nav.home">首页</a></li>
+        <li><a href="about.html" class="nav-link" data-i18n="nav.about">关于</a></li>
+        <li><a href="projects.html" class="nav-link" data-i18n="nav.projects">项目</a></li>
+        <li><a href="blog.html" class="nav-link" data-i18n="nav.blog">博客</a></li>
+        <li><a href="contact.html" class="nav-link" data-i18n="nav.contact">联系</a></li>
+      </ul>
+      <button class="lang-toggle" id="lang-toggle" onclick="I18N.toggle()">EN</button>
+    </div>
+  </nav>
+
+  <div class="page-wrapper">
+    <div class="page-content">
+      <section class="reveal" style="text-align: center; margin-bottom: 3rem;">
+        <h1 class="section-title" style="font-size: clamp(2rem, 5vw, 3.5rem);" data-i18n="contact.title">联系我</h1>
+        <p class="section-subtitle" data-i18n="contact.sub">一起做点什么</p>
+      </section>
+
+      <section class="reveal">
+        <div class="flip-card-container">
+          <div class="flip-card" id="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-face flip-front">
+              <div class="flip-avatar">Dk</div>
+              <div class="flip-name">迪力亚尔·克里木</div>
+              <p id="flip-desc" style="font-family: var(--font-body); color: var(--text-secondary); margin-top: 1rem; font-size: 0.9rem; text-align: center;"></p>
+              <div class="flip-hint" data-i18n="contact.flipHint">[ 点击翻转 ]</div>
+            </div>
+            <div class="flip-face flip-back">
+              <h3 style="font-family: var(--font-display); color: var(--neon-magenta); margin-bottom: 1.5rem; letter-spacing: 2px;" data-i18n="contact.connect">社交</h3>
+              <div class="social-links">
+                <a href="https://github.com/Ethan7D" target="_blank" class="social-link">
+                  <span class="social-icon">💻</span><span>GitHub @Ethan7D</span>
+                </a>
+                <a href="mailto:3601394174@qq.com" class="social-link">
+                  <span class="social-icon">📧</span><span>3601394174@qq.com</span>
+                </a>
+              </div>
+              <div class="flip-hint" data-i18n="contact.flipBack" style="margin-top: 1.5rem;">[ 点击翻回 ]</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="reveal" style="margin-top: 3rem;">
+        <div class="section-header">
+          <h2 class="section-title" style="font-size: 1.5rem;" data-i18n="contact.sendMsg">发送消息</h2>
+        </div>
+        <form class="contact-form" id="contact-form">
+          <div class="form-group">
+            <label class="form-label" data-i18n="contact.yourName">// 你的名字</label>
+            <input type="text" class="form-input" name="name" id="ph-name" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="contact.yourEmail">// 你的邮箱</label>
+            <input type="email" class="form-input" name="email" id="ph-email" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="contact.subject">// 主题</label>
+            <input type="text" class="form-input" name="subject" id="ph-subject" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="contact.message">// 消息</label>
+            <textarea class="form-textarea" name="message" id="ph-message" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;" data-i18n="contact.send">⚡ 发送消息</button>
+          <p id="form-status" style="text-align: center; margin-top: 1rem; font-family: var(--font-mono); font-size: 0.85rem; color: var(--neon-green); display: none;"></p>
+        </form>
+      </section>
+    </div>
+  </div>
+
+
+  <script src="js/i18n.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r137/three.min.js"></script>
+  <script src="data/profile.js"></script>
+  <script src="js/three-bg.js"></script>
+  <script src="js/shared.js"></script>
+  <script>
+    function renderContact() {
+      document.getElementById('flip-role').textContent = I18N.tr(PROFILE.title);
+      document.getElementById('flip-desc').innerHTML = I18N.t('contact.cardDesc');
+      document.getElementById('ph-name').placeholder = I18N.t('contact.ph.name');
+      document.getElementById('ph-email').placeholder = I18N.t('contact.ph.email');
+      document.getElementById('ph-subject').placeholder = I18N.t('contact.ph.subject');
+      document.getElementById('ph-message').placeholder = I18N.t('contact.ph.message');
+    }
+
+    renderContact();
+    window.addEventListener('langchange', () => renderContact());
+
+    document.getElementById('contact-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const status = document.getElementById('form-status');
+      status.style.display = 'block';
+      status.textContent = I18N.t('contact.sentMsg');
+      e.target.reset();
+      setTimeout(() => { status.style.display = 'none'; }, 4000);
+    });
+  </script>
+</body>
+</html>
